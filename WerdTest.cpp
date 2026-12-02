@@ -14,8 +14,38 @@ class WerdTest : public ::testing::Test
 		virtual void TearDown(){} //clean up after each test, (before destructor)
 };
 
-// Example "smoke test" (can be deleted)
-TEST(WerdTest, smoke_test) {
+TEST(WerdTest, no_word_under_guess_limit) {
+  Werd game("Secret");
+  ASSERT_EQ( false, game.guess("") );
+}
+
+TEST(WerdTest, same_word_under_guess_limit) {
   Werd game("Secret");
   ASSERT_EQ( true, game.guess("Secret") );
+}
+
+TEST(WerdTest, different_word_under_guess_limit) {
+  Werd game("Secret");
+  ASSERT_EQ( false, game.guess("Hello") );
+}
+
+TEST(WerdTest, number_of_guesses_0) {
+  Werd game("Secret");
+  ASSERT_EQ( 1, game.guesses() );
+}
+
+TEST(WerdTest, number_of_guesses_5) {
+  Werd game("Secret");
+  game.guess("Hello");
+  game.guess("Hello");
+  game.guess("Hello");
+  game.guess("Hello");
+  game.guess("Hello");
+  ASSERT_EQ( 1, game.guesses() );
+}
+
+TEST(WerdTest, number_of_guesses_7) {
+  Werd game("Secret");
+  game.guess("Hello");
+  ASSERT_EQ( 1, game.guesses() );
 }
