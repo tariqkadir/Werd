@@ -24,6 +24,15 @@ TEST(WerdTest, same_word_under_guess_limit) {
   ASSERT_EQ( true, game.guess("Secret") );
 }
 
+TEST(WerdTest, same_word_over_guess_limit) {
+  Werd game("AB");
+  game.guess("Secret");
+  game.guess("Secret");
+  game.guess("Secret");
+  game.guess("Secret");
+  ASSERT_EQ( false, game.guess("AB") );
+}
+
 TEST(WerdTest, different_word_under_guess_limit) {
   Werd game("Secret");
   ASSERT_EQ( false, game.guess("Hello") );
@@ -44,8 +53,28 @@ TEST(WerdTest, number_of_guesses_5) {
   ASSERT_EQ( 1, game.guesses() );
 }
 
-TEST(WerdTest, number_of_guesses_7) {
+TEST(WerdTest, number_of_guesses_1) {
   Werd game("Secret");
   game.guess("Hello");
   ASSERT_EQ( 1, game.guesses() );
+}
+
+TEST(WerdTest, guess_distance_0) {
+  Werd game("Secret");
+  ASSERT_EQ( 0, game.distance("Secret") );
+}
+
+TEST(WerdTest, guess_distance_1) {
+  Werd game("Secret");
+  ASSERT_EQ( 1, game.distance("Fecret") );
+}
+
+TEST(WerdTest, guess_distance_2) {
+  Werd game("Secret");
+  ASSERT_EQ( 2, game.distance("Flcret") );
+}
+
+TEST(WerdTest, guess_distance_6) {
+  Werd game("Secret");
+  ASSERT_EQ( 6, game.distance("") );
 }
